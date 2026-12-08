@@ -207,9 +207,9 @@ Este é um protótipo acadêmico e **não deve ser usado em produção**:
 
 Projeto acadêmico desenvolvido por:
 
-- Nome do integrante 1
-- Nome do integrante 2
-- Nome do integrante 3
+- Marya Ysabella
+- Bruno Correa
+- Rafaela França
 
 Disciplina: _nome da disciplina_ · Instituição: _nome da instituição_ · 2026
 
