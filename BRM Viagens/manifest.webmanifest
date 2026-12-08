@@ -1,0 +1,25 @@
+{
+  "name": "BRM Viagens",
+  "short_name": "BRM Viagens",
+  "description": "Curadoria de roteiros e experiências de viagem.",
+  "lang": "pt-BR",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#FDF8F4",
+  "theme_color": "#FDF8F4",
+  "icons": [
+    {
+      "src": "imagens/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "imagens/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

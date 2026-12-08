@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorar destinos | BRM Viagens</title>
+  <meta name="description" content="Use destino, datas, perfil, faixa de preço, estrelas, duração e tags de interesse para encontrar o roteiro ideal.">
+  <link rel="icon" href="imagens/favicon.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="imagens/icon-192.png?v=2" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FDF8F4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular-para-conteudo" href="#conteudo">Ir para o conteúdo principal</a>
+
+  <header class="topo">
+    <div class="container topo__barra">
+      <a class="marca" href="index.html" aria-label="BRM Viagens, página inicial">
+        <span class="marca__logo">
+          <img class="marca__logo-imagem" src="imagens/BRMviagens.jpeg" alt="" width="52" height="52">
+        </span>
+        <span class="marca__texto">
+          <strong>BRM Viagens</strong>
+          <span>Agência de Viagens</span>
+        </span>
+      </a>
+
+      <nav class="navegacao" aria-label="Navegação principal">
+        <a class="navegacao__link" href="index.html">Início</a>
+        <a class="navegacao__link navegacao__link--ativo" href="explorar.html">Explorar</a>
+        <a class="navegacao__link" href="destino.html">Destinos</a>
+        <a class="navegacao__link" href="reserva.html">Reservar</a>
+      </nav>
+
+      <div class="topo__acoes">
+        <div class="conta">
+          <a class="perfil-atalho" href="perfil.html" aria-expanded="false" aria-haspopup="true" aria-controls="menuConta">
+            <span class="perfil-atalho__avatar" aria-hidden="true">MB</span>
+            <span class="perfil-atalho__info">
+              <span>Minha conta</span>
+              <strong>Maria Beatriz</strong>
+            </span>
+            <span class="perfil-atalho__seta" aria-hidden="true">▾</span>
+          </a>
+
+          <div class="conta__menu" id="menuConta" hidden>
+            <div class="conta__cabecalho">
+              <strong>Maria Beatriz</strong>
+              <span>Viajante BRM desde abril de 2025</span>
+            </div>
+
+            <a class="conta__item" href="perfil.html">
+              <span class="conta__icone" aria-hidden="true">👤</span>
+              <span>
+                <strong>Meu perfil</strong>
+                <small>Dados e preferências de viagem</small>
+              </span>
+            </a>
+
+            <a class="conta__item" href="reserva.html">
+              <span class="conta__icone" aria-hidden="true">🎫</span>
+              <span>
+                <strong>Minhas reservas</strong>
+                <small>Pagamentos, vouchers e pedidos</small>
+              </span>
+            </a>
+
+            <a class="conta__item" href="criar-perfil.html">
+              <span class="conta__icone" aria-hidden="true">✨</span>
+              <span>
+                <strong>Criar novo perfil</strong>
+                <small>Cadastre outro viajante</small>
+              </span>
+            </a>
+
+            <span class="conta__separador" role="separator"></span>
+
+            <a class="conta__item" href="admin.html">
+              <span class="conta__icone" aria-hidden="true">🛠</span>
+              <span>
+                <strong>Perfil Admin</strong>
+                <small>Criar conta de administração</small>
+              </span>
+            </a>
+
+            <span class="conta__separador" role="separator"></span>
+
+            <a class="conta__item conta__item--sair" href="entrar.html">
+              <span class="conta__icone" aria-hidden="true">🚪</span>
+              <span>
+                <strong>Sair</strong>
+                <small>Encerrar sessão e voltar ao login</small>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="explorar__topo">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <span class="secao__etiqueta">Página Explorar</span>
+          <h1 class="secao__titulo">Monte a busca do seu jeito</h1>
+          <p class="secao__descricao">
+            Preencha destino, datas e perfil desejado ou use os filtros avançados de preço,
+            estrelas, duração e tags de interesse. Os cards mostram o perfil de cada roteiro
+            para você reconhecer rapidamente o que combina com a sua viagem.
+          </p>
+        </header>
+      </div>
+    </section>
+
+    <section class="container explorar__grade">
+      <aside class="painel-filtros" id="painelExplorar" aria-label="Filtros de busca">
+        <h2 class="painel-filtros__titulo">Filtros</h2>
+        <p class="painel-filtros__ajuda">Os resultados da lista ao lado são atualizados na hora.</p>
+
+        <div class="grupo-filtro">
+          <p class="grupo-filtro__titulo">1. Destino</p>
+          <div class="campo">
+            <label for="explorarBusca" class="grupo-filtro__titulo">Nome do destino</label>
+            <input type="search" id="explorarBusca" placeholder="Ex.: Noronha, Ouro Preto..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="grupo-filtro">
+          <p class="grupo-filtro__titulo">2. Datas da viagem</p>
+          <label class="opcao" for="datasFlexiveis">
+            <input type="checkbox" id="datasFlexiveis" name="datasFlexiveis">
+            Minhas datas são flexíveis
+          </label>
+          <div class="linha-campos" id="blocoDatas">
+            <div class="campo">
+              <label for="datasSaida">Saída</label>
+              <input type="date" id="datasSaida" name="saida">
+            </div>
+            <div class="campo">
+              <label for="datasVolta">Volta</label>
+              <input type="date" id="datasVolta" name="volta">
+            </div>
+          </div>
+        </div>
+
+        <div class="grupo-filtro">
+          <p class="grupo-filtro__titulo">3. Perfil desejado</p>
+          <div class="opcoes-perfil" role="radiogroup" aria-label="Perfil de viajante">
+            <label class="opcao-perfil">
+              <input type="radio" name="perfil" value="todos" checked>
+              <span class="opcao-perfil__ponto" style="background: var(--tinta-clara);" aria-hidden="true"></span>
+              Todos os perfis
+            </label>
+            <label class="opcao-perfil">
+              <input type="radio" name="perfil" value="solo">
+              <span class="opcao-perfil__ponto opcao-perfil__ponto--solo" aria-hidden="true"></span>
+              Solo
+            </label>
+            <label class="opcao-perfil">
+              <input type="radio" name="perfil" value="casal">
+              <span class="opcao-perfil__ponto opcao-perfil__ponto--casal" aria-hidden="true"></span>
+              Casal
+            </label>
+            <label class="opcao-perfil">
+              <input type="radio" name="perfil" value="familia">
+              <span class="opcao-perfil__ponto opcao-perfil__ponto--familia" aria-hidden="true"></span>
+              Família
+            </label>
+            <label class="opcao-perfil">
+              <input type="radio" name="perfil" value="grupo">
+              <span class="opcao-perfil__ponto opcao-perfil__ponto--grupo" aria-hidden="true"></span>
+              Grupo
+            </label>
+          </div>
+        </div>
+
+        <div class="grupo-filtro">
+          <p class="grupo-filtro__titulo">4. Faixa de preço (por pessoa)</p>
+          <label class="opcao" for="precoAte2000">
+            <input type="checkbox" id="precoAte2000" name="preco" value="0" data-min="0" data-max="2000">
+            Até R$ 2.000
+          </label>
+          <label class="opcao" for="preco2000a3500">
+            <input type="checkbox" id="preco2000a3500" name="preco" value="2000" data-min="2000" data-max="3500">
+            R$ 2.000 a R$ 3.500
+          </label>
+          <label class="opcao" for="precoAcima3500">
+            <input type="checkbox" id="precoAcima3500" name="preco" value="3500" data-min="3500">
+            Acima de R$ 3.500
+          </label>
+        </div>
+
+        <div class="grupo-filtro">
+          <p class="grupo-filtro__titulo">5. Classificação de estrelas</p>
+          <label class="opcao" for="estrelas3">
+            <input type="checkbox" id="estrelas3" name="estrelas" value="3">
+            3 estrelas — bom custo-benefício
+          </label>
+          <label class="opcao" for="estrelas4">
+            <input type="checkbox" id="estrelas4" name="estrelas" value="4">
+            4 estrelas — conforto
+          </label>
+          <label class="opcao" for="estrelas5">
+            <input type="checkbox" id="estrelas5" name="estrelas" value="5">
+            5 estrelas — experiência premium
+          </label>
+        </div>
+
+        <div class="grupo-filtro">
+          <p class="grupo-filtro__titulo">6. Duração do roteiro</p>
+          <label class="opcao" for="duracao3">
+            <input type="checkbox" id="duracao3" name="duracao" value="3">
+            3 dias — fim de semana
+          </label>
+          <label class="opcao" for="duracao5">
+            <input type="checkbox" id="duracao5" name="duracao" value="5">
+            5 dias — viagem clássica
+          </label>
+          <label class="opcao" for="duracao7">
+            <input type="checkbox" id="duracao7" name="duracao" value="7">
+            7 dias — imersão total
+          </label>
+        </div>
+
+        <div class="grupo-filtro">
+          <p class="grupo-filtro__titulo">7. Tags de interesse</p>
+          <div class="tags">
+            <label class="tag">
+              <input type="checkbox" name="tag" value="praia" class="visually-hidden"> praia
+            </label>
+            <label class="tag">
+              <input type="checkbox" name="tag" value="montanha" class="visually-hidden"> montanha
+            </label>
+            <label class="tag">
+              <input type="checkbox" name="tag" value="natureza" class="visually-hidden"> natureza
+            </label>
+            <label class="tag">
+              <input type="checkbox" name="tag" value="gastronomia" class="visually-hidden"> gastronomia
+            </label>
+            <label class="tag">
+              <input type="checkbox" name="tag" value="historia" class="visually-hidden"> história
+            </label>
+            <label class="tag">
+              <input type="checkbox" name="tag" value="artesanato" class="visually-hidden"> artesanato
+            </label>
+            <label class="tag">
+              <input type="checkbox" name="tag" value="fotografia" class="visually-hidden"> fotografia
+            </label>
+            <label class="tag">
+              <input type="checkbox" name="tag" value="bem-estar" class="visually-hidden"> bem-estar
+            </label>
+          </div>
+        </div>
+
+        <button class="botao botao--claro botao--pequeno" type="button" id="limparFiltros" style="width: 100%;">
+          Limpar filtros
+        </button>
+      </aside>
+
+      <div>
+        <div class="barra-resultados">
+          <strong id="contadorExplorar" aria-live="polite">14 destinos encontrados</strong>
+          <span class="numero" style="box-shadow: none; background: var(--creme-2); padding: 10px 18px;" id="periodoEscolhido" aria-live="polite">
+            Escolha as datas para refinar a busca
+          </span>
+        </div>
+
+        <div class="grade-cartoes" id="gradeExplorar">
+          <p class="secao__descricao">Carregando destinos…</p>
+        </div>
+
+        <div class="outros-destinos" id="blocoOutros" hidden>
+          <button class="outros-destinos__botao" type="button" id="botaoOutros"
+            aria-expanded="false" aria-controls="gradeOutros">
+            <span>Outros destinos <small id="contadorOutros"></small></span>
+            <span aria-hidden="true">▾</span>
+          </button>
+
+          <div class="outros-destinos__grade" id="gradeOutros" hidden></div>
+        </div>
+
+        <p class="sem-resultados" id="avisoExplorar" aria-live="polite">
+          Nenhum destino combina com esses filtros. Tente ampliar a faixa de preço,
+          remover uma tag de interesse ou <button type="button" class="link-mini" data-aviso="Canal de atendimento ainda não configurado.">falar com um consultor</button>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grade">
+        <div>
+          <a class="marca" href="index.html">
+            <span class="marca__logo">
+              <img class="marca__logo-imagem" src="imagens/BRMviagens.jpeg" alt="" width="52" height="52">
+            </span>
+            <span class="marca__texto">
+              <strong>BRM Viagens</strong>
+              <span>Agência de Viagens</span>
+            </span>
+          </a>
+          <p style="margin-top: 14px;">Viagens autorais para quem prefere conhecer e viver cada destino com tempo, segurança e alguém por perto.</p>
+          <div class="rodape__social">
+            <button type="button" class="rodape__social-pendente" data-aviso="Canal oficial do Instagram ainda não configurado." aria-label="Instagram da BRM Viagens (em configuração)">ig</button>
+            <button type="button" class="rodape__social-pendente" data-aviso="Canal oficial do Facebook ainda não configurado." aria-label="Facebook da BRM Viagens (em configuração)">fb</button>
+            <button type="button" class="rodape__social-pendente" data-aviso="Canal oficial do WhatsApp ainda não configurado." aria-label="WhatsApp da BRM Viagens (em configuração)">wa</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="explorar.html">Explorar destinos</a></li>
+            <li><a href="destino.html">Detalhes e preços</a></li>
+            <li><a href="reserva.html">Finalizar reserva</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Sua conta</h3>
+          <ul>
+            <li><a href="perfil.html">Meu perfil</a></li>
+            <li><a href="criar-perfil.html">Criar perfil</a></li>
+            <li><a href="reserva.html#minhaReserva">Minha reserva</a></li>
+            <li><a href="admin.html">Perfil Admin</a></li>
+            <li><a href="criar-admin.html">Criar perfil Admin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Contato</h3>
+          <ul>
+            <li>Atendimento: canal a configurar</li>
+            <li>contato@brmviagens.com.br</li>
+            <li>Brasil</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rodape__base">© 2026 BRM Viagens. Todos os direitos reservados. · Projeto acadêmico.</div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/banco.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
